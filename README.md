@@ -15,6 +15,8 @@ A free, single-page course on serving large language models, from tokens and GPU
 
 The bank has 195 original questions.
 
+See also the [LLM and agent evaluation sprint trainer](https://github.com/pilillo/llm-eval-sprint-trainer).
+
 ## Run it locally
 
 ```sh
