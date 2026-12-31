@@ -1,0 +1,604 @@
+{
+ "sources": {
+  "v_opt": "https://docs.vllm.ai/en/latest/configuration/optimization/",
+  "v_mem": "https://docs.vllm.ai/en/latest/configuration/conserving_memory/",
+  "v_args": "https://docs.vllm.ai/en/latest/configuration/engine_args/",
+  "v_apc": "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/",
+  "v_dapc": "https://docs.vllm.ai/en/latest/design/prefix_caching/",
+  "v_attn": "https://docs.vllm.ai/en/latest/design/attention_backends/",
+  "v_compile": "https://docs.vllm.ai/en/latest/design/torch_compile/",
+  "v_graphs": "https://docs.vllm.ai/en/latest/design/cuda_graphs/",
+  "v_metrics": "https://docs.vllm.ai/en/latest/usage/metrics/",
+  "v_spec": "https://docs.vllm.ai/en/latest/features/speculative_decoding/",
+  "v_disagg": "https://docs.vllm.ai/en/latest/features/disagg_prefill/",
+  "v_scale": "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/",
+  "v_dp": "https://docs.vllm.ai/en/latest/serving/data_parallel_deployment/",
+  "v_struct": "https://docs.vllm.ai/en/latest/features/structured_outputs/",
+  "v_bench": "https://docs.vllm.ai/en/latest/benchmarking/cli/",
+  "v_sleep": "https://docs.vllm.ai/en/latest/features/sleep_mode/",
+  "s_pd": "https://docs.sglang.io/docs/advanced_features/pd_disaggregation",
+  "nv_metrics": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
+  "nv_params": "https://docs.nvidia.com/nim/benchmarking/llm/latest/parameters.html",
+  "nv_h100": "https://www.nvidia.com/en-us/data-center/h100/",
+  "gaie": "https://gateway-api-inference-extension.sigs.k8s.io/",
+  "p_paged": "https://arxiv.org/abs/2309.06180",
+  "p_sarathi": "https://arxiv.org/abs/2403.02310",
+  "p_flash": "https://arxiv.org/abs/2205.14135",
+  "p_gqa": "https://arxiv.org/abs/2305.13245",
+  "p_rope": "https://arxiv.org/abs/2104.09864",
+  "p_spec": "https://arxiv.org/abs/2211.17192",
+  "p_nucleus": "https://arxiv.org/abs/1904.09751",
+  "p_gptq": "https://arxiv.org/abs/2210.17323",
+  "p_awq": "https://arxiv.org/abs/2306.00978",
+  "p_smooth": "https://arxiv.org/abs/2211.10438",
+  "p_int8": "https://arxiv.org/abs/2208.07339",
+  "p_distserve": "https://arxiv.org/abs/2401.09670",
+  "p_splitwise": "https://arxiv.org/abs/2311.18677",
+  "p_medusa": "https://arxiv.org/abs/2401.10774",
+  "p_streaming": "https://arxiv.org/abs/2309.17453",
+  "p_mooncake": "https://arxiv.org/abs/2407.00079",
+  "p_eagle": "https://arxiv.org/abs/2401.15077",
+  "u_orca": "https://www.usenix.org/conference/osdi22/presentation/yu"
+ },
+ "facts": [
+  {
+   "claim": "Orca proposed iteration-level scheduling with selective batching.",
+   "source": "u_orca",
+   "quote": "iteration-level scheduling",
+   "in": [
+    "Orca proposed iteration-level scheduling with selective batching."
+   ]
+  },
+  {
+   "claim": "borrows virtual memory from operating systems",
+   "source": "p_paged",
+   "quote": "inspired by the classical virtual memory and paging techniques",
+   "in": [
+    "borrows virtual memory from operating systems"
+   ]
+  },
+  {
+   "claim": "near-zero waste and 2–4 times higher throughput",
+   "source": "p_paged",
+   "quote": "near-zero waste in KV cache memory ... 2-4$\\times$",
+   "in": [
+    "near-zero waste and 2–4 times higher throughput"
+   ]
+  },
+  {
+   "claim": "Chunked prefill is **enabled by default** whenever possible",
+   "source": "v_opt",
+   "quote": "chunked prefill is enabled by default whenever possible",
+   "in": [
+    "Chunked prefill is **enabled by default** whenever possible",
+    "it is enabled by default whenever possible",
+    "The optimisation guide states it is on by default in V1."
+   ]
+  },
+  {
+   "claim": "**Decodes are scheduled first**",
+   "source": "v_opt",
+   "quote": "it batches all pending decode requests before scheduling any prefill",
+   "in": [
+    "**Decodes are scheduled first**",
+    "vLLM prioritises pending decodes"
+   ]
+  },
+  {
+   "claim": "A **smaller** budget (for example 2048) gives better inter-token latency",
+   "source": "v_opt",
+   "quote": "smaller values (e.g., 2048) achieve better itl",
+   "in": [
+    "A **smaller** budget (for example 2048) gives better inter-token latency"
+   ]
+  },
+  {
+   "claim": "A **larger** budget gives better time to first token",
+   "source": "v_opt",
+   "quote": "higher values achieve better time to first token (ttft)",
+   "in": [
+    "A **larger** budget gives better time to first token"
+   ]
+  },
+  {
+   "claim": "recommends more than 8192 for throughput",
+   "source": "v_opt",
+   "quote": "max_num_batched_tokens > 8192 especially for smaller models on large gpus",
+   "in": [
+    "recommends more than 8192 for throughput"
+   ]
+  },
+  {
+   "claim": "the budget must be at least the maximum context length",
+   "source": "v_opt",
+   "quote": "set max_num_batched_tokens to at least max_model_len",
+   "in": [
+    "the budget must be at least the maximum context length"
+   ]
+  },
+  {
+   "claim": "The default preemption mode is RECOMPUTE",
+   "source": "v_opt",
+   "quote": "default preemption mode is recompute rather than swap",
+   "in": [
+    "The default preemption mode is RECOMPUTE",
+    "the default is to **recompute** them later, not to swap their cache out"
+   ]
+  },
+  {
+   "claim": "lowering `max_num_seqs` or `max_num_batched_tokens`",
+   "source": "v_opt",
+   "quote": "decrease max_num_seqs or max_num_batched_tokens",
+   "in": [
+    "lowering `max_num_seqs` or `max_num_batched_tokens`"
+   ]
+  },
+  {
+   "claim": "| `-O2` (default) | more fusions and graphs |",
+   "source": "v_opt",
+   "quote": "-o2 : default optimization",
+   "in": [
+    "| `-O2` (default) | more fusions and graphs |"
+   ]
+  },
+  {
+   "claim": "no compilation or graph capture: quick start, slower decode",
+   "source": "v_opt",
+   "quote": "serve without cuda graphs using --enforce-eager ... fastest possible startup, at the cost of steady-state decode performance",
+   "in": [
+    "no compilation or graph capture: quick start, slower decode",
+    "Eager mode skips compilation and graph capture"
+   ]
+  },
+  {
+   "claim": "max_num_seqs limits sequences per iteration",
+   "source": "v_args",
+   "quote": "the default value here is mainly for convenience",
+   "in": [
+    "sequences processed in one step"
+   ]
+  },
+  {
+   "claim": "sequences processed in one step",
+   "source": "v_args",
+   "quote": "maximum number of sequences to be processed in a single iteration",
+   "in": [
+    "sequences processed in one step"
+   ]
+  },
+  {
+   "claim": "`--block-size` is the number of tokens per block",
+   "source": "v_args",
+   "quote": "size of a contiguous cache block in number of tokens",
+   "in": [
+    "`--block-size` is the number of tokens per block"
+   ]
+  },
+  {
+   "claim": "by default it follows the model's compute data type",
+   "source": "v_args",
+   "quote": "data type for kv cache storage. if \"auto\", will use model data type",
+   "in": [
+    "by default it follows the model's compute data type"
+   ]
+  },
+  {
+   "claim": "`--scheduling-policy` is `fcfs` (first come, first served) or `priority`",
+   "source": "v_args",
+   "quote": "\"fcfs\" means first come first served",
+   "in": [
+    "`--scheduling-policy` is `fcfs` (first come, first served) or `priority`"
+   ]
+  },
+  {
+   "claim": "A value of 1 means 100 percent usage",
+   "source": "v_metrics",
+   "quote": "kv-cache usage. 1 means 100 percent usage",
+   "in": [
+    "A value of 1 means 100 percent usage"
+   ]
+  },
+  {
+   "claim": "`vllm:num_requests_waiting`",
+   "source": "v_metrics",
+   "quote": "vllm:num_requests_waiting",
+   "in": [
+    "`vllm:num_requests_waiting`"
+   ]
+  },
+  {
+   "claim": "`vllm:request_queue_time_seconds`",
+   "source": "v_metrics",
+   "quote": "vllm:request_queue_time_seconds",
+   "in": [
+    "`vllm:request_queue_time_seconds`"
+   ]
+  },
+  {
+   "claim": "`vllm:time_to_first_token_seconds`",
+   "source": "v_metrics",
+   "quote": "vllm:time_to_first_token_seconds",
+   "in": [
+    "`vllm:time_to_first_token_seconds`"
+   ]
+  },
+  {
+   "claim": "`vllm:inter_token_latency_seconds`",
+   "source": "v_metrics",
+   "quote": "vllm:inter_token_latency_seconds",
+   "in": [
+    "`vllm:inter_token_latency_seconds`"
+   ]
+  },
+  {
+   "claim": "gives the hit rate in tokens",
+   "source": "v_metrics",
+   "quote": "prefix cache hits, in terms of number of cached tokens",
+   "in": [
+    "gives the hit rate in tokens"
+   ]
+  },
+  {
+   "claim": "only the **longest run of full blocks from the start** is reused",
+   "source": "v_apc",
+   "quote": "apc reuses only the longest run of full blocks at the start of the prompt",
+   "in": [
+    "only the **longest run of full blocks from the start** is reused",
+    "Reuse is for the longest run of full cached blocks"
+   ]
+  },
+  {
+   "claim": "partial blocks are not cached",
+   "source": "v_dapc",
+   "quote": "we only cache full blocks",
+   "in": [
+    "partial blocks are not cached"
+   ]
+  },
+  {
+   "claim": "only requests with the same salt share blocks",
+   "source": "v_dapc",
+   "quote": "only requests with the same salt can reuse cached kv blocks",
+   "in": [
+    "only requests with the same salt share blocks"
+   ]
+  },
+  {
+   "claim": "vllm serve <model> --attention-backend FLASH_ATTN",
+   "source": "v_attn",
+   "quote": "--attention-backend flash_attn",
+   "in": [
+    "vllm serve <model> --attention-backend FLASH_ATTN"
+   ]
+  },
+  {
+   "claim": "records a sequence of GPU operations once",
+   "source": "v_graphs",
+   "quote": "a cuda graph records a sequence of gpu operations once",
+   "in": [
+    "records a sequence of GPU operations once"
+   ]
+  },
+  {
+   "claim": "In decode the CPU can spend as long launching kernels",
+   "source": "v_graphs",
+   "quote": "the cpu can spend as much time launching small gpu kernels as the gpu spends running them",
+   "in": [
+    "In decode the CPU can spend as long launching kernels"
+   ]
+  },
+  {
+   "claim": "vLLM finishes compiling **before serving**",
+   "source": "v_compile",
+   "quote": "all the compilation finishes before we serve any requests",
+   "in": [
+    "vLLM finishes compiling **before serving**"
+   ]
+  },
+  {
+   "claim": "with the `xgrammar` or `guidance` backends",
+   "source": "v_struct",
+   "quote": "xgrammar or guidance",
+   "in": [
+    "with the `xgrammar` or `guidance` backends"
+   ]
+  },
+  {
+   "claim": "lower inter-token latency under **medium-to-low load**",
+   "source": "v_spec",
+   "quote": "reduce inter-token latency under medium-to-low qps ... memory-bound workloads",
+   "in": [
+    "lower inter-token latency under **medium-to-low load**"
+   ]
+  },
+  {
+   "claim": "limiting `max_model_len` and `max_num_seqs`",
+   "source": "v_mem",
+   "quote": "max_model_len option",
+   "in": [
+    "limiting `max_model_len` and `max_num_seqs`"
+   ]
+  },
+  {
+   "claim": "Fits on one GPU: do not distribute.",
+   "source": "v_scale",
+   "quote": "the model fits on a single gpu, distributed inference is probably unnecessary",
+   "in": [
+    "Fits on one GPU: do not distribute."
+   ]
+  },
+  {
+   "claim": "TP = GPUs per node, PP = number of nodes.",
+   "source": "v_scale",
+   "quote": "tensor_parallel_size to the number of gpus per node and pipeline_parallel_size to the number of nodes",
+   "in": [
+    "TP = GPUs per node, PP = number of nodes."
+   ]
+  },
+  {
+   "claim": "the attention heads must divide evenly by the TP size",
+   "source": "v_scale",
+   "quote": "the number of attention heads must be divisible by the tensor parallel size",
+   "in": [
+    "the attention heads must divide evenly by the TP size"
+   ]
+  },
+  {
+   "claim": "vLLM uses Megatron-LM's algorithm",
+   "source": "v_scale",
+   "quote": "megatron-lm's tensor parallel algorithm",
+   "in": [
+    "vLLM uses Megatron-LM's algorithm"
+   ]
+  },
+  {
+   "claim": "Each copy has its **own KV cache**",
+   "source": "v_dp",
+   "quote": "each dp engine has an independent kv cache",
+   "in": [
+    "Each copy has its **own KV cache**"
+   ]
+  },
+  {
+   "claim": "**does not improve throughput**",
+   "source": "v_disagg",
+   "quote": "disaggregated prefill does not improve throughput",
+   "in": [
+    "**does not improve throughput**"
+   ]
+  },
+  {
+   "claim": "mark the feature experimental",
+   "source": "v_disagg",
+   "quote": "this feature is experimental",
+   "in": [
+    "mark the feature experimental"
+   ]
+  },
+  {
+   "claim": "**sleep mode** can offload or discard weights",
+   "source": "v_sleep",
+   "quote": "sleep mode",
+   "in": [
+    "**sleep mode** can offload or discard weights"
+   ]
+  },
+  {
+   "claim": "docs recommend GuideLLM for production servers",
+   "source": "v_bench",
+   "quote": "guidellm",
+   "in": [
+    "docs recommend GuideLLM for production servers"
+   ]
+  },
+  {
+   "claim": "SGLang offers PD disaggregation too",
+   "source": "s_pd",
+   "quote": "pd disaggregation resolves these by separating the two stages",
+   "in": [
+    "SGLang offers PD disaggregation too"
+   ]
+  },
+  {
+   "claim": "It generally includes queueing, prefill and network time.",
+   "source": "nv_metrics",
+   "quote": "time to first token generally includes request queuing time, prefill time, and network latency",
+   "in": [
+    "It generally includes queueing, prefill and network time."
+   ]
+  },
+  {
+   "claim": "NVIDIA's definition excludes the first token",
+   "source": "nv_metrics",
+   "quote": "aiperf excludes ttft",
+   "in": [
+    "NVIDIA's definition excludes the first token"
+   ]
+  },
+  {
+   "claim": "set **`ignore_eos`** so every request generates",
+   "source": "nv_params",
+   "quote": "set ignore_eos to true",
+   "in": [
+    "set **`ignore_eos`** so every request generates"
+   ]
+  },
+  {
+   "claim": "With a rate above capacity, the backlog can grow without limit",
+   "source": "nv_params",
+   "quote": "with request rate, outstanding requests can grow without bound",
+   "in": [
+    "With a rate above capacity, the backlog can grow without limit"
+   ]
+  },
+  {
+   "claim": "the H100 SXM with 80 GB of memory and 3.35 TB/s of bandwidth",
+   "source": "nv_h100",
+   "quote": "3.35tb/s",
+   "in": [
+    "the H100 SXM with 80 GB of memory and 3.35 TB/s of bandwidth"
+   ]
+  },
+  {
+   "claim": "**Endpoint Picker** chooses the backend",
+   "source": "gaie",
+   "quote": "endpoint picker(epp) : an implementation of an inference router",
+   "in": [
+    "**Endpoint Picker** chooses the backend"
+   ]
+  },
+  {
+   "claim": "computes attention in **tiles** that stay in fast on-chip SRAM",
+   "source": "p_flash",
+   "quote": "uses tiling to reduce the number of memory reads/writes",
+   "in": [
+    "computes attention in **tiles** that stay in fast on-chip SRAM"
+   ]
+  },
+  {
+   "claim": "It is **exact**, not an approximation.",
+   "source": "p_flash",
+   "quote": "io-aware exact attention algorithm",
+   "in": [
+    "It is **exact**, not an approximation."
+   ]
+  },
+  {
+   "claim": "several query heads a shared key/value head",
+   "source": "p_gqa",
+   "quote": "intermediate (more than one, less than number of query heads) number of key-value heads",
+   "in": [
+    "several query heads a shared key/value head"
+   ]
+  },
+  {
+   "claim": "**rotary position embeddings (RoPE)**",
+   "source": "p_rope",
+   "quote": "rotary position embedding",
+   "in": [
+    "**rotary position embeddings (RoPE)**"
+   ]
+  },
+  {
+   "claim": "calls the result a stall-free schedule",
+   "source": "p_sarathi",
+   "quote": "stall-free schedules",
+   "in": [
+    "calls the result a stall-free schedule"
+   ]
+  },
+  {
+   "claim": "the output follows **the same distribution**",
+   "source": "p_spec",
+   "quote": "without changing the distribution",
+   "in": [
+    "the output follows **the same distribution**"
+   ]
+  },
+  {
+   "claim": "extra heads on the model that predict later tokens",
+   "source": "p_medusa",
+   "quote": "adding extra decoding heads",
+   "in": [
+    "extra heads on the model that predict later tokens"
+   ]
+  },
+  {
+   "claim": "predicting from the model's internal features",
+   "source": "p_eagle",
+   "quote": "feature (second-to-top-layer) level",
+   "in": [
+    "predicting from the model's internal features"
+   ]
+  },
+  {
+   "claim": "gives bland, repetitive text",
+   "source": "p_nucleus",
+   "quote": "bland and strangely repetitive",
+   "in": [
+    "gives bland, repetitive text"
+   ]
+  },
+  {
+   "claim": "Halves memory.",
+   "source": "p_int8",
+   "quote": "cut the memory needed for inference by half",
+   "in": [
+    "Halves memory."
+   ]
+  },
+  {
+   "claim": "outlier features are kept in 16-bit",
+   "source": "p_int8",
+   "quote": "isolates the outlier feature dimensions into a 16-bit matrix multiplication",
+   "in": [
+    "outlier features are kept in 16-bit"
+   ]
+  },
+  {
+   "claim": "moves the difficulty from activations to weights",
+   "source": "p_smooth",
+   "quote": "migrating the quantization difficulty from activations to weights",
+   "in": [
+    "moves the difficulty from activations to weights"
+   ]
+  },
+  {
+   "claim": "one-shot **weight** quantization to 3–4 bits using approximate second-order information",
+   "source": "p_gptq",
+   "quote": "one-shot weight quantization method based on approximate second-order information",
+   "in": [
+    "one-shot **weight** quantization to 3–4 bits using approximate second-order information"
+   ]
+  },
+  {
+   "claim": "protecting only about 1% of salient weights greatly reduces the error",
+   "source": "p_awq",
+   "quote": "protecting only 1% salient weights can greatly reduce quantization error",
+   "in": [
+    "protecting only about 1% of salient weights greatly reduces the error"
+   ]
+  },
+  {
+   "claim": "**DistServe** assigns the phases to different GPUs",
+   "source": "p_distserve",
+   "quote": "assigns prefill and decoding computation to different gpus",
+   "in": [
+    "**DistServe** assigns the phases to different GPUs"
+   ]
+  },
+  {
+   "claim": "prompt processing is compute-intensive and token generation memory-intensive",
+   "source": "p_splitwise",
+   "quote": "a compute-intensive prompt computation, and a memory-intensive token generation",
+   "in": [
+    "prompt processing is compute-intensive and token generation memory-intensive",
+    "Prompt computation is compute-intensive; token generation is memory-intensive."
+   ]
+  },
+  {
+   "claim": "those tokens act as an \"attention sink\"",
+   "source": "p_streaming",
+   "quote": "attention sink",
+   "in": [
+    "those tokens act as an \"attention sink\""
+   ]
+  },
+  {
+   "claim": "built around a shared, disaggregated KV cache",
+   "source": "p_mooncake",
+   "quote": "kvcache-centric disaggregated architecture",
+   "in": [
+    "built around a shared, disaggregated KV cache"
+   ]
+  },
+  {
+   "claim": "Mooncake uses a prediction-based early rejection policy",
+   "source": "p_mooncake",
+   "quote": "prediction-based early rejection policy",
+   "in": [
+    "Mooncake uses a prediction-based early rejection policy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+[
+ {
+  "id": "request",
+  "title": "The life of a request",
+  "domain": "found",
+  "topic": "request",
+  "minutes": 4,
+  "file": "01-request.md",
+  "keys": [
+   "token",
+   "prefill",
+   "decode",
+   "stream",
+   "eos",
+   "generation"
+  ]
+ },
+ {
+  "id": "forward",
+  "title": "The forward pass",
+  "domain": "found",
+  "topic": "request",
+  "minutes": 4,
+  "file": "02-forward.md",
+  "keys": [
+   "attention",
+   "logits",
+   "keys",
+   "layer",
+   "rope",
+   "grouped",
+   "causal"
+  ]
+ },
+ {
+  "id": "gpu",
+  "title": "GPU hardware",
+  "domain": "found",
+  "topic": "hardware",
+  "minutes": 4,
+  "file": "03-gpu.md",
+  "keys": [
+   "bandwidth",
+   "billion",
+   "hbm",
+   "fp16",
+   "sram",
+   "parallelism",
+   "compute"
+  ]
+ },
+ {
+  "id": "memory",
+  "title": "Planning GPU memory",
+  "domain": "found",
+  "topic": "hardware",
+  "minutes": 4,
+  "file": "04-memory.md",
+  "keys": [
+   "context",
+   "concurrency",
+   "overhead",
+   "users",
+   "startup",
+   "max-model-len",
+   "room"
+  ]
+ },
+ {
+  "id": "bounds",
+  "title": "Compute-bound or memory-bound",
+  "domain": "found",
+  "topic": "perf",
+  "minutes": 4,
+  "file": "05-bounds.md",
+  "keys": [
+   "arithmetic",
+   "memory-bound",
+   "compute-bound",
+   "batch",
+   "roofline",
+   "ceiling",
+   "intensity"
+  ]
+ },
+ {
+  "id": "estimates",
+  "title": "Back-of-envelope estimates",
+  "domain": "found",
+  "topic": "perf",
+  "minutes": 4,
+  "file": "06-estimates.md",
+  "keys": [
+   "kv heads",
+   "per token",
+   "little",
+   "arrive",
+   "estimate",
+   "kib"
+  ]
+ },
+ {
+  "id": "kvcache",
+  "title": "The KV cache",
+  "domain": "engine",
+  "topic": "kv",
+  "minutes": 4,
+  "file": "07-kvcache.md",
+  "keys": [
+   "preempt",
+   "precision",
+   "offload",
+   "cache is",
+   "kv cache",
+   "fp8"
+  ]
+ },
+ {
+  "id": "paged",
+  "title": "PagedAttention",
+  "domain": "engine",
+  "topic": "kv",
+  "minutes": 4,
+  "file": "08-paged.md",
+  "keys": [
+   "block",
+   "paged",
+   "contiguous",
+   "slab",
+   "reserv"
+  ]
+ },
+ {
+  "id": "batching",
+  "title": "Continuous batching",
+  "domain": "engine",
+  "topic": "batching",
+  "minutes": 4,
+  "file": "09-batching.md",
+  "keys": [
+   "static",
+   "continuous",
+   "waiting",
+   "iteration",
+   "priority",
+   "orca",
+   "join"
+  ]
+ },
+ {
+  "id": "chunked",
+  "title": "Chunked prefill",
+  "domain": "engine",
+  "topic": "batching",
+  "minutes": 4,
+  "file": "10-chunked.md",
+  "keys": [
+   "chunk",
+   "long prompt",
+   "max_num_batched_tokens",
+   "decodes"
+  ]
+ },
+ {
+  "id": "prefix",
+  "title": "Prefix caching",
+  "domain": "engine",
+  "topic": "prefix",
+  "minutes": 4,
+  "file": "11-prefix.md",
+  "keys": [
+   "prefix",
+   "hash",
+   "salt",
+   "hit",
+   "shared",
+   "reuse"
+  ]
+ },
+ {
+  "id": "longctx",
+  "title": "Long contexts",
+  "domain": "engine",
+  "topic": "prefix",
+  "minutes": 4,
+  "file": "12-longctx.md",
+  "keys": [
+   "window",
+   "long",
+   "streamingllm",
+   "mooncake",
+   "quadratic",
+   "attend"
+  ]
+ },
+ {
+  "id": "sampling",
+  "title": "Choosing the next token",
+  "domain": "engine",
+  "topic": "decoding",
+  "minutes": 4,
+  "file": "13-sampling.md",
+  "keys": [
+   "temperature",
+   "greedy",
+   "top-p",
+   "top-k",
+   "schema",
+   "constrain",
+   "sampling"
+  ]
+ },
+ {
+  "id": "speculative",
+  "title": "Speculative decoding",
+  "domain": "engine",
+  "topic": "decoding",
+  "minutes": 4,
+  "file": "14-speculative.md",
+  "keys": [
+   "speculat",
+   "draft",
+   "accept",
+   "medusa",
+   "n-gram",
+   "verif"
+  ]
+ },
+ {
+  "id": "quant",
+  "title": "Quantization basics",
+  "domain": "engine",
+  "topic": "quant",
+  "minutes": 4,
+  "file": "15-quant.md",
+  "keys": [
+   "activation",
+   "w4a16",
+   "outlier",
+   "kv cache",
+   "bits",
+   "calibration",
+   "scale"
+  ]
+ },
+ {
+  "id": "quantmethods",
+  "title": "Quantization methods",
+  "domain": "engine",
+  "topic": "quant",
+  "minutes": 4,
+  "file": "16-quantmethods.md",
+  "keys": [
+   "gptq",
+   "awq",
+   "smoothquant",
+   "llm.int8",
+   "benchmark",
+   "kernels",
+   "weight-only"
+  ]
+ },
+ {
+  "id": "attention",
+  "title": "Faster attention kernels",
+  "domain": "engine",
+  "topic": "kernels",
+  "minutes": 4,
+  "file": "17-attention.md",
+  "keys": [
+   "flashattention",
+   "fus",
+   "backend",
+   "io-aware",
+   "attention"
+  ]
+ },
+ {
+  "id": "compile",
+  "title": "Graphs and compilation",
+  "domain": "engine",
+  "topic": "kernels",
+  "minutes": 4,
+  "file": "18-compile.md",
+  "keys": [
+   "graph",
+   "compil",
+   "eager",
+   "replay",
+   "start"
+  ]
+ },
+ {
+  "id": "metrics",
+  "title": "Latency and throughput metrics",
+  "domain": "prod",
+  "topic": "metrics",
+  "minutes": 4,
+  "file": "19-metrics.md",
+  "keys": [
+   "ttft",
+   "time to first",
+   "percentile",
+   "goodput",
+   "itl",
+   "latency",
+   "vllm:"
+  ]
+ },
+ {
+  "id": "benchmark",
+  "title": "Benchmarking honestly",
+  "domain": "prod",
+  "topic": "metrics",
+  "minutes": 4,
+  "file": "20-benchmark.md",
+  "keys": [
+   "benchmark",
+   "ignore_eos",
+   "load test",
+   "concurrency",
+   "warm-up",
+   "rate"
+  ]
+ },
+ {
+  "id": "tppp",
+  "title": "Tensor and pipeline parallelism",
+  "domain": "prod",
+  "topic": "parallel",
+  "minutes": 4,
+  "file": "21-tppp.md",
+  "keys": [
+   "tensor",
+   "pipeline",
+   "tp ",
+   "heads",
+   "interconnect",
+   "nvlink"
+  ]
+ },
+ {
+  "id": "dpep",
+  "title": "Data and expert parallelism",
+  "domain": "prod",
+  "topic": "parallel",
+  "minutes": 4,
+  "file": "22-dpep.md",
+  "keys": [
+   "data parallel",
+   "expert",
+   "replica",
+   "moe",
+   "dp "
+  ]
+ },
+ {
+  "id": "pd",
+  "title": "Disaggregating prefill and decode",
+  "domain": "prod",
+  "topic": "disagg",
+  "minutes": 4,
+  "file": "23-pd.md",
+  "keys": [
+   "disaggregat",
+   "prefill instance",
+   "transfer",
+   "splitwise",
+   "decode instances"
+  ]
+ },
+ {
+  "id": "routing",
+  "title": "Routing across replicas",
+  "domain": "prod",
+  "topic": "disagg",
+  "minutes": 4,
+  "file": "24-routing.md",
+  "keys": [
+   "rout",
+   "lora",
+   "endpoint",
+   "round-robin",
+   "adapter"
+  ]
+ },
+ {
+  "id": "cost",
+  "title": "Cost per token and SLOs",
+  "domain": "prod",
+  "topic": "cost",
+  "minutes": 4,
+  "file": "25-cost.md",
+  "keys": [
+   "cost",
+   "slo",
+   "dollar",
+   "goodput",
+   "price"
+  ]
+ },
+ {
+  "id": "control",
+  "title": "Operating the fleet",
+  "domain": "prod",
+  "topic": "cost",
+  "minutes": 4,
+  "file": "26-control.md",
+  "keys": [
+   "autoscal",
+   "queue",
+   "replica",
+   "canary",
+   "rollback",
+   "overload",
+   "priority",
+   "sleep"
+  ]
+ }
+]
